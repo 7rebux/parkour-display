@@ -1,15 +1,15 @@
 package pw.rebux.parkourdisplay.core.protocol.handler;
 
-import org.mcpk.protocol.client.common.PacketHandler;
-import org.mcpk.protocol.core.model.DoubleVec3;
-import org.mcpk.protocol.core.model.Split;
-import org.mcpk.protocol.core.packet.clientbound.ParkourJoinPacket;
 import lombok.RequiredArgsConstructor;
 import net.labymod.api.client.component.Component;
 import net.labymod.api.client.component.format.NamedTextColor;
 import net.labymod.api.client.gui.screen.activity.activities.ConfirmActivity;
 import net.labymod.api.util.math.AxisAlignedBoundingBox;
 import net.labymod.api.util.math.vector.DoubleVector3;
+import org.mcpk.protocol.client.common.PacketHandler;
+import org.mcpk.protocol.core.model.DoubleVec3;
+import org.mcpk.protocol.core.model.Split;
+import org.mcpk.protocol.core.packet.clientbound.ParkourJoinPacket;
 import pw.rebux.parkourdisplay.core.ParkourDisplayAddon;
 import pw.rebux.parkourdisplay.core.ParkourDisplayConfiguration.ServerDataLoadMode;
 import pw.rebux.parkourdisplay.core.run.RunSplit;
@@ -61,13 +61,18 @@ public final class ParkourJoinPacketHandler implements PacketHandler<ParkourJoin
   /// Uses the server's name for the split if it sent one, otherwise the given default label.
   private static RunSplit toRunSplit(Split split, String defaultLabel) {
     var box = split.getBox();
+    var triggerMode = switch (split.getIntersectionType()) {
+      case INTERSECT -> SplitBoxTriggerMode.Intersect;
+      case INTERSECT_XZ_ABOVE_Y -> SplitBoxTriggerMode.IntersectXZAboveY;
+      case INTERSECT_XZ_SAME_Y -> SplitBoxTriggerMode.IntersectXZSameY;
+    };
     var runSplit = new RunSplit(
         split.getName() != null ? split.getName() : defaultLabel,
         new AxisAlignedBoundingBox(
             box.getMin().getX(), box.getMin().getY(), box.getMin().getZ(),
             box.getMax().getX(), box.getMax().getY(), box.getMax().getZ()
         ),
-        SplitBoxTriggerMode.valueOf(split.getIntersectionType().name())
+        triggerMode
     );
     runSplit.personalBest(split.getPersonalBest());
     return runSplit;

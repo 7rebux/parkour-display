@@ -4,31 +4,13 @@ plugins {
     id("io.freefair.lombok") version "9.2.0"
 }
 
-// Dependencies bundled into the addon jar. labygradle refuses addonMavenDependency from mavenLocal,
-// since the LabyMod loader downloads those at runtime. Once parkour-protocol is published to a remote
-// repository, this can be replaced with addonMavenDependency.
-val bundled: Configuration by configurations.creating {
-    isTransitive = true
-}
-
-configurations.implementation {
-    extendsFrom(bundled)
-}
-
 dependencies {
     labyProcessor()
     labyApi("api")
 
-    bundled("org.mcpk.protocol:client-common:0.0.1")
+    addonMavenDependency("org.mcpk.protocol:client-common:0.1.0")
 
     api("org.jspecify:jspecify:1.0.0")
-}
-
-tasks.jar {
-    dependsOn(bundled)
-    from({ bundled.map { zipTree(it) } }) {
-        exclude("META-INF/**")
-    }
 }
 
 labyModAnnotationProcessor {
