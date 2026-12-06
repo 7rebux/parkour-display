@@ -1,6 +1,7 @@
 package pw.rebux.parkourdisplay.core.landingblock;
 
 import java.util.ArrayList;
+import java.util.UUID;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import net.labymod.api.Laby;
@@ -20,13 +21,25 @@ public final class LandingBlockRegistry {
   private double lastLandingBlockOffsetX = 0, lastLandingBlockOffsetZ = 0;
 
   public void register(Block block, AxisAlignedBoundingBox aabb, LandingBlockMode mode) {
-    var label = Laby.labyAPI().minecraft().getTranslation(
-        "block.minecraft.%s".formatted(block.id().getPath()));
-
     if (mode == LandingBlockMode.Enter && WorldUtils.isClimbable(block.defaultState())) {
       aabb = WorldUtils.ladderIntersectionBox(aabb);
     }
 
-    this.landingBlocks.add(new LandingBlock(label, mode, aabb));
+    this.landingBlocks.add(new LandingBlock(UUID.randomUUID(), label(block), mode, aabb));
+  }
+
+  /// Replaces any landing block with the same id.
+  public void register(LandingBlock landingBlock) {
+    this.remove(landingBlock.id());
+    this.landingBlocks.add(landingBlock);
+  }
+
+  public boolean remove(UUID id) {
+    return this.landingBlocks.removeIf(landingBlock -> landingBlock.id().equals(id));
+  }
+
+  public static String label(Block block) {
+    return Laby.labyAPI().minecraft().getTranslation(
+        "block.minecraft.%s".formatted(block.id().getPath()));
   }
 }
