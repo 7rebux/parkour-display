@@ -6,11 +6,9 @@ plugins {
 
 dependencies {
     labyProcessor()
-    implementation(project(":integration"))
-    api(project(":api"))
+    labyApi("api")
 
-    // An example of how to add an external dependency that is used by the addon.
-    // addonMavenDependency("org.jeasy:easy-random:5.0.0")
+    addonMavenDependency("org.mcpk.protocol:client-common:0.1.0")
 
     api("org.jspecify:jspecify:1.0.0")
 }
