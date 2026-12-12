@@ -33,6 +33,9 @@ public final class RunState {
   private boolean startedWithBurst = false;
   private boolean trackingEnabled = true;
 
+  /// Whether the current run was sent by a server, so leaving that parkour doesn't clear a run the player set up.
+  private boolean loadedFromServer = false;
+
   /// Tracks the elapsed ticks since the run started.
   private long timer = 0;
 
@@ -100,6 +103,15 @@ public final class RunState {
     this.groundTime = 0;
     this.trackingEnabled = true;
     this.tickStates.clear();
+  }
+
+  /// Resets the run and removes its start, end and splits.
+  public void clear() {
+    this.reset();
+    this.splits.clear();
+    this.startPosition = null;
+    this.endSplit = null;
+    this.loadedFromServer = false;
   }
 
   private void showFinishOffsets() {

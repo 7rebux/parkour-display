@@ -17,10 +17,12 @@ import org.mcpk.protocol.core.ProtocolLogger;
 import org.mcpk.protocol.core.packet.WirePacket;
 import org.mcpk.protocol.core.packet.clientbound.AddLandingBlockPacket;
 import org.mcpk.protocol.core.packet.clientbound.ParkourJoinPacket;
+import org.mcpk.protocol.core.packet.clientbound.ParkourLeavePacket;
 import org.mcpk.protocol.core.packet.clientbound.RemoveLandingBlockPacket;
 import pw.rebux.parkourdisplay.core.ParkourDisplayAddon;
 import pw.rebux.parkourdisplay.core.protocol.handler.AddLandingBlockPacketHandler;
 import pw.rebux.parkourdisplay.core.protocol.handler.ParkourJoinPacketHandler;
+import pw.rebux.parkourdisplay.core.protocol.handler.ParkourLeavePacketHandler;
 import pw.rebux.parkourdisplay.core.protocol.handler.RemoveLandingBlockPacketHandler;
 
 /// LabyMod transport for parkour-protocol
@@ -36,6 +38,7 @@ public final class ParkourProtocolService extends AbstractClientParkourProtocolS
     Laby.references().payloadRegistry().registerPayloadChannel(CHANNEL);
 
     this.registerHandler(ParkourJoinPacket.class, new ParkourJoinPacketHandler(this.addon));
+    this.registerHandler(ParkourLeavePacket.class, new ParkourLeavePacketHandler(this.addon));
     this.registerHandler(AddLandingBlockPacket.class, new AddLandingBlockPacketHandler(this.addon));
     this.registerHandler(RemoveLandingBlockPacket.class, new RemoveLandingBlockPacketHandler(this.addon));
 

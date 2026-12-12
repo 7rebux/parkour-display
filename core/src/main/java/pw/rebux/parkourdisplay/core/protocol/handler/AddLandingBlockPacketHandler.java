@@ -2,6 +2,7 @@ package pw.rebux.parkourdisplay.core.protocol.handler;
 
 import lombok.RequiredArgsConstructor;
 import net.labymod.api.util.math.AxisAlignedBoundingBox;
+import org.jspecify.annotations.NonNull;
 import org.mcpk.protocol.client.common.PacketHandler;
 import org.mcpk.protocol.core.packet.clientbound.AddLandingBlockPacket;
 import pw.rebux.parkourdisplay.core.ParkourDisplayAddon;
@@ -19,7 +20,7 @@ public final class AddLandingBlockPacketHandler implements PacketHandler<AddLand
   private final ParkourDisplayAddon addon;
 
   @Override
-  public void handle(AddLandingBlockPacket packet) {
+  public void handle(@NonNull AddLandingBlockPacket packet) {
     if (this.addon.configuration().serverDataLoadMode().get() == ServerDataLoadMode.Never) {
       return;
     }

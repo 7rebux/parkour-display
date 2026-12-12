@@ -8,6 +8,7 @@ import net.labymod.api.event.Subscribe;
 import net.labymod.api.event.client.lifecycle.GameTickEvent;
 import net.labymod.api.event.client.render.world.RenderWorldEvent;
 import net.labymod.api.util.math.vector.DoubleVector3;
+import org.mcpk.protocol.core.model.CommonPermissions;
 import pw.rebux.parkourdisplay.core.ParkourDisplayAddon;
 import pw.rebux.parkourdisplay.core.state.PlayerState;
 import pw.rebux.parkourdisplay.core.util.BoundingBoxUtils;
@@ -54,6 +55,11 @@ public final class LandingBlockListener {
     var settings = this.addon.configuration().highlightLandingBlocksSettings();
 
     if (!settings.enabled().get()) {
+      return;
+    }
+
+    var session = this.addon.protocolService().getSession();
+    if (session != null && !session.hasPermission(CommonPermissions.HIGHLIGHT_LANDING_BLOCKS)) {
       return;
     }
 

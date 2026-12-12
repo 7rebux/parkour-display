@@ -18,8 +18,9 @@ enhance gameplay with parkour-related features.
 - Record and play back macros (`savemacro`, `runmacro`)
 - Absolute or relative rotation storage
 - Optional smooth rotation interpolation between ticks during playback
-- Servers can allow macro playback via the `parkourdisplay.macro`
-  permission (disallowed by default)
+- Macro playback is disallowed by default; servers can allow it via the
+  Parkour Protocol (see [Server Integration](#server-integration)) or the
+  LabyMod `parkourdisplay.macro` permission
 
 ### Runs & Splits
 
@@ -35,9 +36,8 @@ enhance gameplay with parkour-related features.
 
 ### Server Integration
 
-- Integration with the [Parkour Protocol](https://github.com/minecraft-parkour/parkour-protocol): servers can send run data directly to players
-- Configurable load behavior for server-sent run data (always / confirm /
-  never)
+- Integration with the [Parkour Protocol](https://github.com/minecraft-parkour/parkour-protocol): servers can send run data and
+  landing blocks directly to players
 
 ### Clips
 

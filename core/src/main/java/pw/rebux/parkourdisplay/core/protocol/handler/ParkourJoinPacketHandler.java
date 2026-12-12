@@ -6,6 +6,7 @@ import net.labymod.api.client.component.format.NamedTextColor;
 import net.labymod.api.client.gui.screen.activity.activities.ConfirmActivity;
 import net.labymod.api.util.math.AxisAlignedBoundingBox;
 import net.labymod.api.util.math.vector.DoubleVector3;
+import org.jspecify.annotations.NonNull;
 import org.mcpk.protocol.client.common.PacketHandler;
 import org.mcpk.protocol.core.model.DoubleVec3;
 import org.mcpk.protocol.core.model.Split;
@@ -23,7 +24,7 @@ public final class ParkourJoinPacketHandler implements PacketHandler<ParkourJoin
   private final ParkourDisplayAddon addon;
 
   @Override
-  public void handle(ParkourJoinPacket packet) {
+  public void handle(@NonNull ParkourJoinPacket packet) {
     var mode = this.addon.configuration().serverDataLoadMode().get();
 
     if (mode == ServerDataLoadMode.Always) {
@@ -51,6 +52,7 @@ public final class ParkourJoinPacketHandler implements PacketHandler<ParkourJoin
     }
     this.addon.runState().startPosition(toVector(packet.getStartPosition()));
     this.addon.runState().endSplit(endSplit);
+    this.addon.runState().loadedFromServer(true);
 
     ChatMessage.of("messages.run.loadedFromServer")
         .withColor(NamedTextColor.GREEN)
