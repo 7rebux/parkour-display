@@ -43,8 +43,9 @@ public final class AddLandingBlockPacketHandler implements PacketHandler<AddLand
         box.getMax().getX(), box.getMax().getY(), box.getMax().getZ()
     );
 
-    this.addon.landingBlockRegistry().register(
-        new LandingBlock(packet.getId(), label(aabb), mode, aabb));
+    var landingBlock = new LandingBlock(packet.getId(), label(aabb), mode, aabb);
+    landingBlock.fromServer(true);
+    this.addon.landingBlockRegistry().register(landingBlock);
   }
 
   /// The block may not be loaded yet when the server sends the packet.

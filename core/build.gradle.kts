@@ -8,7 +8,7 @@ dependencies {
     labyProcessor()
     labyApi("api")
 
-    addonMavenDependency("org.mcpk.protocol:client-common:0.1.0")
+    addonMavenDependency("org.mcpk.protocol:client-common:0.2.0")
 
     api("org.jspecify:jspecify:1.0.0")
 }

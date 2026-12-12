@@ -1,19 +1,23 @@
 package pw.rebux.parkourdisplay.core.protocol;
 
-import org.mcpk.protocol.client.common.AbstractClientParkourProtocolService;
-import org.mcpk.protocol.client.common.ClientSession;
-import org.mcpk.protocol.core.ParkourProtocol;
-import org.mcpk.protocol.core.ProtocolLogger;
-import org.mcpk.protocol.core.packet.WirePacket;
-import org.mcpk.protocol.core.packet.clientbound.AddLandingBlockPacket;
-import org.mcpk.protocol.core.packet.clientbound.ParkourJoinPacket;
-import org.mcpk.protocol.core.packet.clientbound.RemoveLandingBlockPacket;
 import lombok.RequiredArgsConstructor;
 import net.labymod.api.Laby;
 import net.labymod.api.client.resources.ResourceLocation;
 import net.labymod.api.event.Subscribe;
 import net.labymod.api.event.client.network.server.NetworkPayloadEvent;
 import net.labymod.api.event.client.network.server.ServerDisconnectEvent;
+import net.labymod.api.event.client.network.server.ServerSwitchEvent;
+import net.labymod.api.event.client.network.server.SubServerSwitchEvent;
+import org.jspecify.annotations.NonNull;
+import org.mcpk.protocol.client.common.AbstractClientParkourProtocolService;
+import org.mcpk.protocol.client.common.ClientSession;
+import org.mcpk.protocol.client.common.ClientSessionListener;
+import org.mcpk.protocol.core.ParkourProtocol;
+import org.mcpk.protocol.core.ProtocolLogger;
+import org.mcpk.protocol.core.packet.WirePacket;
+import org.mcpk.protocol.core.packet.clientbound.AddLandingBlockPacket;
+import org.mcpk.protocol.core.packet.clientbound.ParkourJoinPacket;
+import org.mcpk.protocol.core.packet.clientbound.RemoveLandingBlockPacket;
 import pw.rebux.parkourdisplay.core.ParkourDisplayAddon;
 import pw.rebux.parkourdisplay.core.protocol.handler.AddLandingBlockPacketHandler;
 import pw.rebux.parkourdisplay.core.protocol.handler.ParkourJoinPacketHandler;
@@ -34,6 +38,13 @@ public final class ParkourProtocolService extends AbstractClientParkourProtocolS
     this.registerHandler(ParkourJoinPacket.class, new ParkourJoinPacketHandler(this.addon));
     this.registerHandler(AddLandingBlockPacket.class, new AddLandingBlockPacketHandler(this.addon));
     this.registerHandler(RemoveLandingBlockPacket.class, new RemoveLandingBlockPacketHandler(this.addon));
+
+    this.registerSessionListener(new ClientSessionListener() {
+      @Override
+      public void onSessionEnd(@NonNull ClientSession session) {
+        ParkourProtocolService.this.addon.landingBlockRegistry().removeServerBlocks();
+      }
+    });
   }
 
   @Override
@@ -58,6 +69,20 @@ public final class ParkourProtocolService extends AbstractClientParkourProtocolS
 
   @Subscribe
   public void onServerDisconnect(ServerDisconnectEvent event) {
+    this.endSessionOnRenderThread();
+  }
+
+  @Subscribe
+  public void onServerSwitch(ServerSwitchEvent event) {
+    this.endSessionOnRenderThread();
+  }
+
+  @Subscribe
+  public void onSubServerSwitch(SubServerSwitchEvent event) {
+    this.endSessionOnRenderThread();
+  }
+
+  private void endSessionOnRenderThread() {
     this.addon.labyAPI().minecraft().executeOnRenderThread(this::endSession);
   }
 

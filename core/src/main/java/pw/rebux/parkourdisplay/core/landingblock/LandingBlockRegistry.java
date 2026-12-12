@@ -38,6 +38,10 @@ public final class LandingBlockRegistry {
     return this.landingBlocks.removeIf(landingBlock -> landingBlock.id().equals(id));
   }
 
+  public void removeServerBlocks() {
+    this.landingBlocks.removeIf(LandingBlock::fromServer);
+  }
+
   public static String label(Block block) {
     return Laby.labyAPI().minecraft().getTranslation(
         "block.minecraft.%s".formatted(block.id().getPath()));

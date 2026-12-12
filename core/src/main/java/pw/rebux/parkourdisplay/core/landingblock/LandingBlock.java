@@ -19,4 +19,7 @@ public class LandingBlock {
 
   @Nullable
   private Double bestDistance;
+
+  /// Transient so blocks saved to a run file count as manually added once loaded again.
+  private transient boolean fromServer;
 }
