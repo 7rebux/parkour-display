@@ -16,12 +16,7 @@ public final class ClearRunCommand extends SubCommand {
 
   @Override
   public boolean execute(String prefix, String[] arguments) {
-    var runState = this.addon.runState();
-
-    runState.reset();
-    runState.splits().clear();
-    runState.startPosition(null);
-    runState.endSplit(null);
+    this.addon.runState().clear();
 
     ChatMessage.of(this, "success")
         .withColor(NamedTextColor.RED)

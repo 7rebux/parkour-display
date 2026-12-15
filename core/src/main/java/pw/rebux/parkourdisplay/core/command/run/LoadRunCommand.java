@@ -39,6 +39,7 @@ public final class LoadRunCommand extends SubCommand {
       runState.startPosition(data.start());
       runState.endSplit(data.end());
       runState.splits(data.splits());
+      runState.loadedFromServer(false);
 
       if (this.addon.configuration().importLandingBlocks().get()) {
         landingBlockRegistry.landingBlocks().addAll(data.landingBlocks());
